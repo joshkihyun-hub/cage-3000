@@ -36,6 +36,15 @@ import Q8 from '../../../public/asset/details/lookbook/quarters/look-08.jpg';
 // images가 있는 컬렉션은 목록에서 누르면 그 아래로 사진 격자가 펼쳐진다.
 export const LOOKBOOK_COLLECTIONS = [
   {
+    // 다음 컬렉션 — 이름과 날짜만 먼저 알린다. 커버는 다른 커버와 같은 3:2의 순백 판(사용자 지정).
+    // 공개 전이라 샵에는 올라가지 않는다.
+    slug: 'texture',
+    title: 'TEXTURE',
+    date: '2027.05',
+    upcoming: true,
+    cover: '/asset/details/lookbook/texture/texture-white.jpg',
+  },
+  {
     slug: 'quarters',
     title: 'QUARTERS',
     date: '2026.10',

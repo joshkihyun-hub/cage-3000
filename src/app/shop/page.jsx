@@ -13,7 +13,8 @@ const HIDE_FALLBACK_FOR_QUERY = {
 export default function ShopPage() {
   // 구역의 이름·날짜·공개 예정 여부는 룩북 데이터 한 곳에서 가져온다. 룩북 파일은 사진을
   // 정적 import하므로 서버에서 필요한 값만 골라 넘긴다 — 샵 JS에 사진 정보가 실리지 않게.
-  const collections = LOOKBOOK_COLLECTIONS.map(({ slug, title, date, upcoming = false }) => ({
+  // 공개 전 컬렉션(예고만 한 것)은 샵에 올리지 않는다 — 맨 앞에 오면 샵 첫 화면이 빈다.
+  const collections = LOOKBOOK_COLLECTIONS.filter((c) => !c.upcoming).map(({ slug, title, date, upcoming = false }) => ({
     slug,
     title,
     date,

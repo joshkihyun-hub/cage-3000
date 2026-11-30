@@ -14,6 +14,7 @@ const row =
 // 글자 한 자의 폭(em) — Inter Tight 대문자·숫자 평균보다 약간 넉넉하게.
 const CHAR_EM = 0.66;
 const pad = (n) => String(n).padStart(2, '0');
+const UPCOMING = 'Upcoming';
 
 // 공개 전 티저의 가장자리 — 사진 모양은 그대로 두고 테두리만 부드럽게 흰 바탕으로 풀어 준다.
 // 페이드는 부드러운 곡선(smoothstep)을 촘촘한 단계로 풀어 쓴다 — 단계가 적으면 꺾이는
@@ -170,8 +171,8 @@ export default function LookbookIndex({ collections }) {
 
   const active = collections.find((c) => c.slug === openSlug);
   // 모든 줄이 같은 폭을 비워 두어야 이미지 크기·위치가 줄마다 같다.
-  const longest = Math.max(...collections.flatMap((c) => [c.title.length, c.date.length]));
-
+  // 날짜가 아직 없는 컬렉션은 그 자리에 'Upcoming'이 선다.
+  const longest = Math.max(...collections.flatMap((c) => [c.title.length, (c.date ?? UPCOMING).length]));
   return (
     <div className={`${grotesk.className} bg-white text-black min-h-screen pt-32 md:pt-40 pb-32`}>
       <h1 className="sr-only">CAGE3000 Collections</h1>
@@ -185,7 +186,7 @@ export default function LookbookIndex({ collections }) {
               <div className={`group/cover relative max-w-full ${landscape ? 'w-[56vw] md:w-[40vw] md:max-w-[min(640px,100%)]' : 'w-[48vw] md:w-[26vw] md:max-w-[min(420px,100%)]'}`}>
                 <Image
                   src={c.cover}
-                  alt={c.upcoming ? `${c.title} — ${c.date} 공개 예정` : `${c.title} lookbook`}
+                  alt={c.upcoming ? `${c.title} — ${c.date ? `${c.date} ` : ''}공개 예정` : `${c.title} lookbook`}
                   width={c.size.width}
                   height={c.size.height}
                   sizes={landscape ? '(min-width: 768px) 40vw, 56vw' : '(min-width: 768px) 26vw, 48vw'}
@@ -209,7 +210,7 @@ export default function LookbookIndex({ collections }) {
                   />
                 )}
               </div>
-              <span className="justify-self-end text-right">{c.date}</span>
+              <span className={`justify-self-end text-right ${c.date ? '' : 'text-zinc-400'}`}>{c.date ?? UPCOMING}</span>
             </>
           );
           return (
