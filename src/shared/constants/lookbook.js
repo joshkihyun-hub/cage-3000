@@ -44,14 +44,14 @@ export const LOOKBOOK_COLLECTIONS = [
     // 펼친 격자에서 혼자 한 줄을 차지하며 가장 크게(줄 높이의 두 배) 놓이는 사진(0부터 센 번호) — 06, 위에서 내려다본 침대.
     feature: 5,
     // 펼친 격자 위에 작게 붙는 크레딧 — 인스타그램 게시물 캡션 그대로(@는 인스타그램 링크가 된다).
+    creditHeading: 'QUARTERS for @cage3k',
     credits: [
-      ['Direction, Design and Making, Video', '@choppycocky (CAGE3000 @cage3k)'],
-      ['Concept Development, Frame Design & Fabrication', '@woo_junhee'],
+      ['Direction, Design and Making', '@choppycocky'],
+      ['Frame Design & Fabrication', '@woo_junhee'],
       ['Photography', '@youngikyoun'],
       ['Styling', '@choppycocky @bluevereal'],
       ['Performers', '@suny0u @monkgru'],
     ],
-    creditNote: 'collaborative project by Kihyun Kim and Junhee Woo',
   },
   {
     slug: 'green',

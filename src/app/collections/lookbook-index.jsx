@@ -66,6 +66,9 @@ function Credits({ collection }) {
       transition={{ duration: 0.7, ease: SOFT }}
       className="pt-8 md:pt-10 text-[10px] md:text-[11px] leading-[1.6] tracking-[0.01em] text-zinc-400"
     >
+      {collection.creditHeading && (
+        <p className="mb-3 text-zinc-600"><CreditNames text={collection.creditHeading} /></p>
+      )}
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 md:gap-x-4">
         {collection.credits.map(([role, names]) => (
           <div key={role} className="contents">
