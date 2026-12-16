@@ -54,6 +54,25 @@ export const PROJECT1_ITEMS = [
     ],
   },
   {
+    id: 12,
+    slug: 'roster',
+    category: 'custom',
+    description_ko: 'ROSTER — custom headpiece for @heyoon_jeong',
+    title: 'ROSTER',
+    subtitle: 'CUSTOM HEADPIECE / 2026',
+    image: '/asset/details/roster/roster1.jpg',
+    image_hover: '/asset/details/roster/roster2.jpg',
+    subImages: [
+      '/asset/details/roster/roster1.jpg',
+      '/asset/details/roster/roster2.jpg',
+      '/asset/details/roster/roster3.jpg',
+    ],
+    credits: [
+      { role: 'Custom Headpiece Design, Making', name: 'Kihyun Kim (@choppycocky)' },
+      { role: 'For', name: '@heyoon_jeong' },
+    ],
+  },
+  {
     id: 11,
     slug: 'singles-alpha-drive-one',
     category: 'sponsored',
